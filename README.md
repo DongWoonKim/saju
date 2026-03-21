@@ -176,4 +176,4 @@ reports/                   # 파이프라인 리포트
 
 ## 라이선스
 
-MIT
+Copyright (c) 2026 DongWoonKim. All rights reserved.
