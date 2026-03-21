@@ -43,6 +43,9 @@ export class ProfileEntity {
   @Column({ type: 'json' })
   saju: Saju;
 
+  @Column({ type: 'varchar', length: 500, nullable: true, default: null })
+  profileImageUrl: string | null;
+
   @CreateDateColumn()
   createdAt: Date;
 

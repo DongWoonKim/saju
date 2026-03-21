@@ -137,7 +137,7 @@ $(document).ready(function () {
 
       if (currentUser.profileId) {
         $('#homeProfileForm').hide();
-        $('#homeMyProfile').show();
+        $('#homeMyProfile').hide();
         loadMyProfile(currentUser.profileId);
       } else {
         $('#homeMyProfile').hide();
@@ -659,8 +659,6 @@ $(document).ready(function () {
   // ===== 프로필 상세 뷰 =====
   function loadProfileView(id) {
     $.get('/api/profiles/' + id, function (p) {
-      var saju = p.saju;
-      var interp = saju.interpretation;
       var genderText = p.gender === 'male' ? '남성' : '여성';
       var interestTags = p.interests.map(function (i) { return '<span class="tag">' + i + '</span>'; }).join('');
 
@@ -677,56 +675,6 @@ $(document).ready(function () {
         '<p class="profile-bio">' + (p.bio || '') + '</p>' +
         '<div class="profile-interests">' + interestTags + '</div>' +
       '</div>';
-
-      // 사주 테이블
-      html += '<div class="section-card">' +
-        '<h3>사주팔자</h3>' +
-        '<div class="saju-table"><table>' +
-        '<thead><tr><th>시주(時柱)</th><th>일주(日柱)</th><th>월주(月柱)</th><th>년주(年柱)</th></tr></thead>' +
-        '<tbody>' +
-        '<tr class="cheongan-row">' +
-          '<td>' + saju.timePillar.천간 + '<br><small>' + saju.timePillar.천간한자 + '</small></td>' +
-          '<td>' + saju.dayPillar.천간 + '<br><small>' + saju.dayPillar.천간한자 + '</small></td>' +
-          '<td>' + saju.monthPillar.천간 + '<br><small>' + saju.monthPillar.천간한자 + '</small></td>' +
-          '<td>' + saju.yearPillar.천간 + '<br><small>' + saju.yearPillar.천간한자 + '</small></td>' +
-        '</tr>' +
-        '<tr class="jiji-row">' +
-          '<td>' + saju.timePillar.지지 + '<br><small>' + saju.timePillar.지지한자 + '</small></td>' +
-          '<td>' + saju.dayPillar.지지 + '<br><small>' + saju.dayPillar.지지한자 + '</small></td>' +
-          '<td>' + saju.monthPillar.지지 + '<br><small>' + saju.monthPillar.지지한자 + '</small></td>' +
-          '<td>' + saju.yearPillar.지지 + '<br><small>' + saju.yearPillar.지지한자 + '</small></td>' +
-        '</tr>' +
-        '<tr class="oheng-row">' +
-          '<td>' + saju.timePillar.오행 + '</td>' +
-          '<td>' + saju.dayPillar.오행 + '</td>' +
-          '<td>' + saju.monthPillar.오행 + '</td>' +
-          '<td>' + saju.yearPillar.오행 + '</td>' +
-        '</tr>' +
-        '</tbody></table></div>';
-
-      // 오행 분포
-      var fe = interp.fiveElements;
-      var maxEl = Math.max(fe.wood, fe.fire, fe.earth, fe.metal, fe.water, 1);
-      html += '<div class="oheng-chart"><h4>오행 분포</h4><div class="chart-container">' +
-        makeBar('wood', '목(木)', fe.wood, maxEl) +
-        makeBar('fire', '화(火)', fe.fire, maxEl) +
-        makeBar('earth', '토(土)', fe.earth, maxEl) +
-        makeBar('metal', '금(金)', fe.metal, maxEl) +
-        makeBar('water', '수(水)', fe.water, maxEl) +
-        '</div><p class="balance-text">' + fe.balance + '</p></div>';
-
-      // 일간 분석
-      var dm = interp.dayMaster;
-      html += '<h4>일간(日干) - ' + dm.hanja + ' (' + dm.name + ')</h4>' +
-        '<div class="day-master-info">' +
-          '<div class="personality-box"><ul>' + dm.personality.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' +
-          '<div class="traits-box">' +
-            '<div class="strengths"><h5>장점</h5><div class="trait-tags">' + dm.strengths.map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</div></div>' +
-            '<div class="weaknesses"><h5>단점</h5><div class="trait-tags">' + dm.weaknesses.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div></div>' +
-          '</div>' +
-        '</div>';
-
-      html += '</div>'; // end section-card
 
       // 궁합 체크 버튼
       html += '<div class="profile-actions">' +

@@ -76,6 +76,23 @@ export class TotalFortune {
   familyFortune: string;
 }
 
+export class YearlyFortune {
+  year: number;
+  yearPillar: Pillar;
+  summary: string;
+  overall: string;
+  wealth: string;
+  love: string;
+  career: string;
+  business: string;
+  health: string;
+  advice: string;
+  luckyColor: string;
+  luckyNumber: number;
+  luckyDirection: string;
+  monthlyHighlight: { month: number; description: string }[];
+}
+
 export class SajuRequest {
   name: string;
   birthDate: string;

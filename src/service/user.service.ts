@@ -24,7 +24,17 @@ export class ProfileService implements OnModuleInit {
   }
 
   async findOne(id: number): Promise<ProfileEntity | null> {
-    return this.profileRepository.findOneBy({ id });
+    const profile = await this.profileRepository.findOneBy({ id });
+    if (profile) {
+      // 항상 최신 사주 로직으로 재계산
+      profile.saju = this.sajuService.calculate({
+        name: profile.name,
+        gender: profile.gender,
+        birthDate: profile.birthDate,
+        birthTime: profile.birthTime,
+      });
+    }
+    return profile;
   }
 
   async findByUserId(userId: number): Promise<ProfileEntity | null> {
@@ -89,6 +99,14 @@ export class ProfileService implements OnModuleInit {
     }
 
     return this.profileRepository.save(profile);
+  }
+
+  async updateProfileImage(
+    id: number,
+    imageUrl: string,
+  ): Promise<ProfileEntity> {
+    await this.profileRepository.update(id, { profileImageUrl: imageUrl });
+    return this.profileRepository.findOneBy({ id });
   }
 
   async delete(id: number, userId: number): Promise<boolean> {

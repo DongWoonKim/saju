@@ -17,6 +17,7 @@ export class Profile {
   bio: string;
   interests: string[];
   saju: Saju;
+  profileImageUrl?: string | null;
   createdAt: Date;
 }
 
