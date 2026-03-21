@@ -1,0 +1,76 @@
+name: CI — test + coverage gate
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: testdb
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Unit tests + coverage gate (≥80%)
+        run: npm run test:cov:check
+        # jest --ci: 80% 미달 시 non-zero exit → 스텝 실패 → PR 블로킹
+
+      - name: Upload coverage to Codecov
+        if: always()
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./coverage/lcov.info
+          fail_ci_if_error: false
+
+      - name: Coverage gap report
+        if: failure()
+        run: node scripts/coverage-report.js || true
+
+      - name: Upload gap report artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-gap-report
+          path: reports/coverage-gap.md
+
+      - name: E2E tests
+        run: npm run test:e2e
+        env:
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_NAME: testdb
+          DB_USER: test
+          DB_PASS: test
+          REDIS_HOST: localhost
+          REDIS_PORT: 6379
