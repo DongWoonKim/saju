@@ -1,98 +1,179 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 사주연분 (SajuYeonbun)
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+사주팔자 궁합 분석 기반 소개팅 웹 애플리케이션
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 소개
 
-## Description
+사주연분은 한국 전통 사주팔자(四柱八字) 이론을 활용하여 사용자 간 궁합을 분석하고, 운명의 상대를 찾아주는 소개팅 서비스입니다.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+### 주요 기능
 
-## Project setup
+- **사주 분석** — 생년월일시를 기반으로 사주팔자(년주/월주/일주/시주) 자동 계산
+- **일간 풀이** — 10천간별 성격, 강점, 약점 상세 해석
+- **오행 분석** — 목화토금수 분포, 신강/신약 판단, 용신/기신 도출
+- **대운 분석** — 10년 단위 8개 대운 흐름 (나이대별 맞춤 해석)
+- **총운** — 재물운, 연애운, 사업운, 가정운 종합 분석
+- **연간 운세** — 특정 연도의 세운 분석 + 월별 하이라이트
+- **궁합 분석** — 7가지 알고리즘으로 100점 만점 궁합 점수 산출
+  - 천간합, 지지육합, 지지충, 오행보완, 용신시너지, 일간상생, 지지삼합
+- **인연 탐색** — 프로필 기반 매칭, 궁합 점수순 정렬
+- **데이트 신청** — 실시간 WebSocket 알림 지원
+- **프로필 이미지** — 이미지 업로드 + 이니셜 폴백
 
-```bash
-$ npm install
-```
+## 기술 스택
 
-## Compile and run the project
+| 영역 | 기술 |
+|------|------|
+| Backend | NestJS 11, TypeScript 5 |
+| Database | MySQL (TypeORM) |
+| Auth | JWT + Passport |
+| Realtime | Socket.IO (WebSocket) |
+| Frontend | Vanilla JS + jQuery |
+| Test | Jest + Supertest |
+| CI | GitHub Actions |
 
-```bash
-# development
-$ npm run start
+## 시작하기
 
-# watch mode
-$ npm run start:dev
+### 사전 요구사항
 
-# production mode
-$ npm run start:prod
-```
+- Node.js 20+
+- MySQL 8+
 
-## Run tests
+### 설치
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+git clone https://github.com/DongWoonKim/saju.git
+cd saju
+npm install
 ```
 
-## Deployment
+### 환경 변수
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+`.env` 파일을 생성하거나 환경 변수를 설정합니다:
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USERNAME=root
+DB_PASSWORD=
+DB_DATABASE=saju_dating
+JWT_SECRET=your-secret-key
+```
+
+### 실행
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+# 개발 모드 (watch)
+npm run start:dev
+
+# 프로덕션 빌드
+npm run build
+npm run start:prod
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+서버 시작 후 http://localhost:3000 접속
 
-## Resources
+### 테스트
 
-Check out a few resources that may come in handy when working with NestJS:
+```bash
+# 단위 테스트
+npm run test
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+# 커버리지 리포트
+npm run test:cov
 
-## Support
+# CI용 (80% 미달 시 실패)
+npm run test:cov:check
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## API 엔드포인트
 
-## Stay in touch
+### 인증
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+| 메서드 | URL | 설명 |
+|--------|-----|------|
+| POST | `/api/auth/register` | 회원가입 |
+| POST | `/api/auth/login` | 로그인 |
+| GET | `/api/auth/me` | 내 정보 조회 |
 
-## License
+### 프로필
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+| 메서드 | URL | 설명 |
+|--------|-----|------|
+| POST | `/api/profiles` | 프로필 생성 |
+| GET | `/api/profiles` | 전체 프로필 조회 |
+| GET | `/api/profiles/:id` | 프로필 상세 |
+| PATCH | `/api/profiles/:id` | 프로필 수정 |
+| DELETE | `/api/profiles/:id` | 프로필 삭제 |
+| POST | `/api/profiles/:id/image` | 프로필 이미지 업로드 |
+| GET | `/api/profiles/:id/matches` | 매칭 목록 |
+
+### 사주
+
+| 메서드 | URL | 설명 |
+|--------|-----|------|
+| POST | `/api/saju` | 사주 분석 |
+| POST | `/api/saju/yearly` | 연간 운세 |
+
+### 궁합
+
+| 메서드 | URL | 설명 |
+|--------|-----|------|
+| GET | `/api/compatibility/:id1/:id2` | 두 프로필 궁합 분석 |
+
+### 데이트 신청
+
+| 메서드 | URL | 설명 |
+|--------|-----|------|
+| POST | `/api/date-requests` | 데이트 신청 |
+| PATCH | `/api/date-requests/:id/respond` | 수락/거절 |
+| GET | `/api/date-requests/sent` | 보낸 신청 목록 |
+| GET | `/api/date-requests/received` | 받은 신청 목록 |
+
+### 알림
+
+| 메서드 | URL | 설명 |
+|--------|-----|------|
+| GET | `/api/notifications` | 알림 목록 |
+| GET | `/api/notifications/unread-count` | 안 읽은 알림 수 |
+| PATCH | `/api/notifications/:id/read` | 알림 읽음 처리 |
+| PATCH | `/api/notifications/read-all` | 전체 읽음 처리 |
+
+## 프로젝트 구조
+
+```
+src/
+├── auth/                  # 인증 (JWT, Passport)
+├── controller/            # HTTP 컨트롤러
+├── service/               # 비즈니스 로직
+│   ├── saju.service.ts    # 사주 계산 엔진
+│   ├── compatibility.service.ts  # 궁합 분석
+│   ├── user.service.ts    # 프로필 CRUD
+│   ├── date-request.service.ts   # 데이트 신청
+│   └── notification.service.ts   # 알림
+├── entity/                # TypeORM 엔티티
+├── model/                 # DTO / 데이터 모델
+└── gateway/               # WebSocket 게이트웨이
+
+public/                    # 프론트엔드 (정적 파일)
+scripts/                   # CI/CD 스크립트
+reports/                   # 파이프라인 리포트
+```
+
+## 궁합 알고리즘
+
+7가지 카테고리로 최대 100점 산출:
+
+| 카테고리 | 최대 점수 | 설명 |
+|----------|-----------|------|
+| 천간합 (天干合) | 15점 | 천간 간 합의 조화 (일주 가중치) |
+| 지지육합 (地支六合) | 15점 | 지지 간 육합 관계 |
+| 지지충 (地支沖) | -10점 | 지지 간 충돌 감점 |
+| 오행보완 (五行補完) | 30점 | 부족한 오행 상호 보완 + 균형도 |
+| 용신시너지 (用神相助) | 20점 | 상대의 강한 기운이 나의 용신 충족 |
+| 일간상생 (日干相生) | 10점 | 일간 오행의 상생/비화/상극 |
+| 지지삼합 (地支三合) | 10점 | 삼합/반삼합 보너스 |
+
+## 라이선스
+
+MIT
